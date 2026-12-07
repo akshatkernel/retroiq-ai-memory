@@ -1,37 +1,32 @@
 # Pending Tasks
 
-## Phase 3 — Architecture and MQTT Contract Documentation
-- [ ] Design & document standardized MQTT JSON payloads (`event_id`, `cart_id`, `timestamp`, `action`, `schema_version`) while preserving backwards compatibility with existing payloads.
-- [ ] Define QoS levels, Last Will & Testament (`offline` status), duplicate-event deduplication window/storage, and configurable weight verification tolerance rules.
-- [ ] Define target WebSocket `/ws` event contract and local vs testing vs production environment configuration strategy.
-- [ ] Document safe SQLite -> PostgreSQL/Supabase migration path (schema normalization for booleans, UUIDs, timestamps, `rowid` removal).
-
 ## Phase 4 — Backend Improvements
-- [ ] Create `.env.example` and separate local/test/prod config handling (do not copy production secrets).
-- [ ] Guard Razorpay client initialization when Razorpay keys are absent in local/test mode.
+- [ ] Create `backend/.env.example` and separate local/test/prod config handling (do not copy production secrets).
+- [ ] Guard Razorpay client initialization when Razorpay keys are absent in local/test mode (`BUG-008`).
 - [ ] Fix `BUG-003` (`cart_items` & `alerts` `NULL` PKs and duplicate rows).
 - [ ] Fix `BUG-004` (`unit_weight = None` crash).
 - [ ] Fix `BUG-005` (`POST /receive-stock` `updated_at` SQL error).
 - [ ] Fix `BUG-006` (`PUT /cart-items/{id}` verification bypass).
 - [ ] Fix `BUG-007` (`GET /stock-orders` multi-item duplication).
-- [ ] Implement/improve target cart endpoints (`GET /carts`, `GET /carts/{cart_id}`, `POST /carts/{cart_id}/scan`, `POST /carts/{cart_id}/weight`) reusing existing cart/product/alert logic.
-- [ ] Sync `backend/database.py` schema safely with `ai_events`, `stock_orders.created_at`, `inventory_movements.notes` (via safe migration).
-- [ ] Seed local `smart_retail.db` safely (only after user confirmation / safe local dev setup).
+- [ ] Fix `BUG-009` (`unregistered_item` alert storing string `rfid` into `REAL` `actual_value`).
+- [ ] Implement target cart endpoints (`GET /carts`, `GET /carts/{cart_id}`, `POST /carts/{cart_id}/scan`, `POST /carts/{cart_id}/weight`) reusing existing cart/product/alert logic.
+- [ ] Sync `backend/database.py` schema safely with `ai_events`, `stock_orders.created_at`, `inventory_movements.notes`, `mqtt_processed_events`, and `alerts.details` (via safe migration).
+- [ ] Seed local `smart_retail.db` safely for local testing (with user confirmation if needed).
 
 ## Phase 5 — MQTT Integration
-- [ ] Load `MQTT_BROKER` and `MQTT_PORT` from environment variables.
-- [ ] Make FastAPI MQTT connection non-blocking/resilient at startup with automatic reconnect backoff and LWT handling.
-- [ ] Implement `event_id` deduplication, QoS 1, product removal handling, unknown RFID handling, and cart online/offline status.
+- [ ] Load `MQTT_BROKER`, `MQTT_PORT`, `MQTT_ENABLED`, `WEIGHT_TOLERANCE_PERCENT`, `WEIGHT_MIN_TOLERANCE_KG` from environment variables.
+- [ ] Make FastAPI MQTT connection non-blocking/resilient at startup (`BUG-002`) with automatic reconnect backoff.
+- [ ] Implement `event_id` deduplication (`mqtt_processed_events`), QoS 1, `action: "add"|"remove"`, unknown RFID handling, LWT `offline`, and heartbeat updates.
 
 ## Phase 6 — Hardware Simulator
-- [ ] Build local Python simulator supporting: RFID scan, product removal, weight reading, weight mismatch, unknown RFID, online/offline, repeated `event_id`, network disconnect/reconnect.
+- [ ] Build local Python simulator supporting: RFID scan, product removal, weight reading, weight mismatch, unknown RFID, online/offline (LWT), repeated `event_id`, network disconnect/reconnect.
 - [ ] Document simple run instructions.
 
 ## Phase 7 — WebSocket Integration
-- [ ] Implement FastAPI `WebSocket /ws` endpoint and connection manager broadcasting live cart, verification, alert, and trolley status updates.
+- [ ] Implement FastAPI `WebSocket /ws` endpoint and connection manager broadcasting live cart, verification, alert, and trolley status updates per `architecture/websocket-protocol.md`.
 
 ## Phase 8 — Frontend Live Cart Integration
-- [ ] Replace hardcoded production `API_BASE` in `src/main.jsx` with `import.meta.env.VITE_API_BASE` (local `.env.local` -> `http://localhost:8000`, keeping production safe).
+- [ ] Replace hardcoded production `API_BASE` in `src/main.jsx` with `import.meta.env.VITE_API_BASE` (`BUG-001`) and `.env.local` -> `http://localhost:8000`.
 - [ ] Integrate WebSocket `/ws` in React with automatic reconnect and polling fallback.
 - [ ] Display live cart details, weight verification status, alerts, hardware online/offline status, and loading/error states without breaking existing UI.
 

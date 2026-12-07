@@ -11,5 +11,15 @@
 ## Phase 2 — AI Memory Repository Setup (Completed 2026-12-07)
 - Created `C:\Users\Lenovo\retroiq-ai-memory` beside `C:\Users\Lenovo\retroiq-edge-ai-`.
 - Created full required directory structure (`architecture/`, `development/`, `ai-handover/`, `testing/`, `hardware/`).
-- Populated all initial documentation using verified facts only.
-- Initialized Git repository in `C:\Users\Lenovo\retroiq-ai-memory` (local only; not pushed).
+- Populated all 21 initial documentation files using verified facts only.
+- Initialized Git repository in `C:\Users\Lenovo\retroiq-ai-memory` (`2cc3606`, local only; not pushed).
+
+## Phase 3 — Architecture & MQTT Contract Documentation (Completed 2026-12-07)
+- Read and verified all 21 existing files in `retroiq-ai-memory` and cross-checked against `retroiq-edge-ai-` (`73d57f0`).
+- Finalized `architecture/system-architecture.md` with environment matrix and identified code-vs-target conflicts.
+- Finalized `architecture/mqtt-protocol.md` with topic conventions, QoS 1, LWT, retained rules, `event_id` deduplication, JSON payload examples (scan add/remove, weight, heartbeat/status), and configurable weight tolerance rules.
+- Updated `architecture/api-documentation.md` with target `/carts/*` endpoints and backward-compatibility notes.
+- Created `architecture/websocket-protocol.md` defining `/ws` envelope and event schemas.
+- Updated `architecture/database-schema.md` with additive local migrations and PostgreSQL/Supabase migration path.
+- Created `architecture/architecture-decisions.md` (`ADR-001` to `ADR-008`).
+- Updated `hardware/esp8266-integration.md`, `AGENTS.md`, `PROJECT_CONTEXT.md`, `development/decisions.md`, `development/pending-tasks.md`, `development/CHANGELOG.md`, and `ai-handover/NEXT-SESSION.md`.

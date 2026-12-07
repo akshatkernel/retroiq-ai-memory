@@ -15,6 +15,15 @@
 | Production backend | Hostinger VPS (currently referenced in `src/main.jsx` via `https://srv1374046.tail716452.ts.net`) | **DO NOT TOUCH** |
 | Local MQTT broker | `C:\Program Files\mosquitto\mosquitto.exe` | Installed locally; port `1883` expected |
 
+## Architecture & Contract References
+
+- System Architecture & Env Matrix: [architecture/system-architecture.md](./architecture/system-architecture.md)
+- Database Schema & PostgreSQL Migration Plan: [architecture/database-schema.md](./architecture/database-schema.md)
+- MQTT Protocol Contract: [architecture/mqtt-protocol.md](./architecture/mqtt-protocol.md)
+- REST API Documentation: [architecture/api-documentation.md](./architecture/api-documentation.md)
+- WebSocket `/ws` Protocol: [architecture/websocket-protocol.md](./architecture/websocket-protocol.md)
+- Architecture Decision Records: [architecture/architecture-decisions.md](./architecture/architecture-decisions.md)
+
 ## Verified Technology Stack
 
 - **Frontend**: React `19.2.8`, React DOM `19.2.8`, Vite `8.2.2`, `lucide-react` (verified from `package-lock.json` and `package.json`)
@@ -47,9 +56,7 @@ Physical hardware will be integrated later by another person; current developmen
 - Buzzer
 - RFID/NFC tags
 
-## Critical Current State Summary (As of Phase 1 Audit)
+## Critical Current State Summary (As of Phase 3 Completion)
 
-- Local `smart_retail.db` exists with 9 core tables, all currently containing **0 rows**.
-- Frontend `src/main.jsx` hardcodes `API_BASE` to the production Tailscale URL; must be isolated via `VITE_API_BASE` before local integration.
-- Backend `backend/main.py` crashes on startup if Mosquitto is not running on `localhost:1883` and has several SQL/PK/integrity bugs documented in `development/bug-tracker.md`.
-- No WebSockets (`/ws`), no hardware simulator, and no automated tests exist yet.
+- Architecture, MQTT, WebSocket `/ws`, API, environment isolation, and SQLite->PostgreSQL migration contracts are finalized in `retroiq-ai-memory/architecture/*`.
+- Application code (`C:\Users\Lenovo\retroiq-edge-ai-`) is still untouched at `73d57f0`; `smart_retail.db` has 0 rows across 9 tables; `BUG-001` through `BUG-010` are queued for Phase 4+.
